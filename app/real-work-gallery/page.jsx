@@ -1,5 +1,5 @@
 import JsonLd from '@/components/JsonLd';
-import { ContactCTA, PageShell, SectionHeader } from '@/components/Shared';
+import { ContactCTA, PageShell } from '@/components/Shared';
 import { FullRealWorkGallery } from '@/components/RealWork';
 import { breadcrumbSchema, localBusinessSchema, pageMetadata } from '@/lib/schema';
 
@@ -16,14 +16,9 @@ export default function RealWorkGalleryPage() {
       <JsonLd data={[localBusinessSchema(), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Real Work Gallery', path: '/real-work-gallery' }])]} />
       <PageShell
         eyebrow="Real Work Gallery"
-        title="Genuine locksmith work, photographed on the job."
-        intro="A growing selection of real lock, door, gate and access work from Brodley Locksmiths. Photos are lightly prepared for the website and any sensitive key, key-safe or customer details are protected before they are used publicly."
+        title="Locks, doors and key safes"
+        intro="See our work across Tendring, from a digital lock on a glazed door to repairs on gates and uPVC doors. We keep customer details private."
       >
-        <section className="real-work-gallery-intro">
-          <SectionHeader eyebrow="Get Secure" title="Real work is stronger proof than stock photography.">
-            These images show genuine Brodley Locksmiths work, including lock changes, uPVC door work, maximum-security cylinder upgrades, gate security, key safes, internal-door locks, security storage support and commercial access repairs. Exact materials and recommendations always depend on the property and the condition of the door or gate.
-          </SectionHeader>
-        </section>
         <FullRealWorkGallery />
       </PageShell>
       <ContactCTA />

@@ -32,7 +32,11 @@ export default function CoreServiceGuide({ guide }) {
       </div>
       <div className="core-guide-advice">
         <ShieldCheck size={27} aria-hidden="true" />
-        <div><h3>{guide.adviceTitle}</h3><p>{guide.advice}</p></div>
+        <div>
+          <h3>{guide.adviceTitle}</h3>
+          <p>{guide.advice}</p>
+          {guide.more && <Link className="text-link" href={guide.more.href}>{guide.more.label} <ArrowRight size={16} aria-hidden="true" /></Link>}
+        </div>
       </div>
       <div className="core-guide-quote">
         <div><h3>Need some advice or a quote?</h3><p>{guide.quoteHint}</p></div>

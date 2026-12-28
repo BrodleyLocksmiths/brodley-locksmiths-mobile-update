@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { ArrowRight, Camera, ShieldCheck } from 'lucide-react';
 import { getRealWorkForService, realWorkById, realWorkHighlights, realWorkPhotos } from '@/lib/realWork';
+import styles from './WorkPhoto.module.css';
 
 export function WorkPhotoCard({ photo, compact = false }) {
   return (
     <article className={`real-work-card ${compact ? 'real-work-card-compact' : ''}`}>
-      <div className="real-work-image-wrap">
+      <div className={`real-work-image-wrap ${photo.portrait ? styles.portrait : ''}`}>
         <img src={photo.src} alt={photo.alt} className="real-work-image" loading="lazy" />
         {photo.label && <span className="real-work-label">{photo.label}</span>}
-        <span className="real-work-category">{photo.category}</span>
+        {!photo.portrait && <span className="real-work-category">{photo.category}</span>}
       </div>
       <div className="real-work-copy">
         <h3>{photo.title}</h3>
@@ -42,17 +43,18 @@ export function RealWorkPreview() {
 export function ServiceWorkGallery({ serviceSlug }) {
   const photos = getRealWorkForService(serviceSlug);
   if (!photos.length) return null;
+  const singlePortrait = photos.length === 1 && photos[0].portrait;
   return (
     <section className="service-work-gallery" aria-label="Recent work photos">
       <div className="service-work-gallery-intro">
         <div className="icon-box"><Camera size={25} /></div>
         <div>
           <p className="eyebrow red">Real work</p>
-          <h2>Examples of the type of work we carry out.</h2>
-          <p>Selected job photographs showing lock, door and access work. Every setup is assessed individually, and sensitive details are obscured before images are shared.</p>
+          <h2>{singlePortrait ? 'A closer look at a key safe installation' : 'Examples of the type of work we carry out.'}</h2>
+          {!singlePortrait && <p>Selected job photographs showing lock, door and access work. Every setup is assessed individually, and sensitive details are obscured before images are shared.</p>}
         </div>
       </div>
-      <div className="real-work-grid">
+      <div className={singlePortrait ? styles.single : "real-work-grid"}>
         {photos.map((photo) => <WorkPhotoCard key={photo.id} photo={photo} compact />)}
       </div>
       <Link href="/real-work-gallery" className="text-link service-work-gallery-link">View more real work <ArrowRight size={16} /></Link>

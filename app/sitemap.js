@@ -57,17 +57,25 @@ function changeFrequencyFor(path) {
   return 'monthly';
 }
 
-// Only send lastModified for URLs whose public content changed in this release.
-// A deployment is not the same as a content change. Review this list for future updates.
-const verifiedContentUpdates = new Set([
-  '/',
-  '/services',
-  '/services/lock-changes',
-  '/services/upvc-door-repairs-tendring',
-  '/services/anti-snap-lock-upgrades',
-  '/services/key-safes'
+// Use the date of a content change, never the build time.
+const november = new Date('2026-11-08T00:00:00.000Z');
+const december = new Date('2026-12-28T00:00:00.000Z');
+const verifiedContentUpdates = new Map([
+  ['/', november],
+  ['/services', november],
+  ['/services/lock-changes', november],
+  ['/services/upvc-door-repairs-tendring', november],
+  ['/services/anti-snap-lock-upgrades', november],
+  ['/areas/frinton-on-sea', december],
+  ['/areas/harwich', december],
+  ['/recent-work', december],
+  ['/real-work-gallery', december],
+  ['/services/key-safes', december],
+  ['/services/lock-installations', december],
+  ['/services/move-in-lock-change-service', december],
+  ['/services/locksmith-for-landlords', december],
+  ['/services/locksmith-for-estate-agents', december]
 ]);
-const contentUpdateDate = new Date('2026-11-08T00:00:00.000Z');
 
 export default function sitemap() {
   const base = [
@@ -98,7 +106,7 @@ export default function sitemap() {
   const blogUrls = blogPosts.map((p) => `/blog/${p.slug}`);
   return [...new Set([...base, ...serviceUrls, ...areaUrls, ...blogUrls])].map((path) => ({
     url: path === '/' ? site.url : `${site.url}${path}`,
-    ...(verifiedContentUpdates.has(path) ? { lastModified: contentUpdateDate } : {}),
+    ...(verifiedContentUpdates.has(path) ? { lastModified: verifiedContentUpdates.get(path) } : {}),
     changeFrequency: changeFrequencyFor(path),
     priority: priorityFor(path)
   }));

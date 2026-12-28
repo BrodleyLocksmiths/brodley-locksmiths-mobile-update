@@ -113,10 +113,10 @@ export default function RecentWorkPage() {
 
         <section className="section-inset real-work-section">
           <SectionHeader eyebrow="Genuine Job Photos" title="Real lock, door and access work.">
-            A selection of genuine Brodley Locksmiths job photographs. Sensitive details such as keys and key-safe information are protected before images are used publicly.
+            These are separate installations and repairs. We’ve cropped the key safe photograph to keep its location private.
           </SectionHeader>
           <div className="real-work-grid real-work-grid-featured">
-            {['upvc-door-repair-on-site', 'era-cylinder-black-handle', 'key-safe-fitted', 'commercial-door-lock-work'].map((id) => <WorkPhotoCard key={id} photo={realWorkById[id]} compact />)}
+            {['digital-lock-installation', 'key-safe-detail', 'upvc-door-repair-on-site', 'commercial-door-lock-work'].map((id) => <WorkPhotoCard key={id} photo={realWorkById[id]} compact />)}
           </div>
         </section>
 

@@ -13,8 +13,9 @@ export function generateStaticParams() {
   return servicePages.map((service) => ({ slug: service.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const service = servicePages.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const service = servicePages.find((s) => s.slug === slug);
   if (!service) return {};
   return pageMetadata({ title: service.seoTitle, description: service.meta, path: `/services/${service.slug}`, keywords: service.keywords });
 }
@@ -48,8 +49,9 @@ function GateMateSpotlight({ spotlight }) {
   );
 }
 
-export default function ServiceDetailPage({ params }) {
-  const service = servicePages.find((s) => s.slug === params.slug);
+export default async function ServiceDetailPage({ params }) {
+  const { slug } = await params;
+  const service = servicePages.find((s) => s.slug === slug);
   if (!service) notFound();
   const Icon = service.icon;
   const path = `/services/${service.slug}`;

@@ -24,8 +24,9 @@ export function generateStaticParams() {
   return townPages.map((town) => ({ slug: town.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const town = townPages.find((t) => t.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const town = townPages.find((t) => t.slug === slug);
   if (!town) return {};
   return pageMetadata({
     title: town.seoTitle || `Locksmith ${town.town} | Lock Changes, Door Repairs & Security`,
@@ -35,8 +36,9 @@ export function generateMetadata({ params }) {
   });
 }
 
-export default function TownDetailPage({ params }) {
-  const town = townPages.find((t) => t.slug === params.slug);
+export default async function TownDetailPage({ params }) {
+  const { slug } = await params;
+  const town = townPages.find((t) => t.slug === slug);
   if (!town) notFound();
   const path = `/areas/${town.slug}`;
   const serviceSlugsForTown = town.focusServices?.length ? town.focusServices : priorityServiceSlugs;
